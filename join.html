@@ -148,6 +148,53 @@
       .contract-row { flex-wrap: wrap; }
       .contract-meta { align-items: flex-start; flex-direction: row; gap: 10px; flex-wrap: wrap; }
     }
+
+    /* ── Placed rows — WCAG AA compliant (#685F53 = 5.55:1 on cream) ── */
+    .contract-row--filled .contract-dot { background: #A8A098; }
+    .contract-row--filled .contract-family,
+    .contract-row--filled .contract-role { color: #685F53; }
+    .contract-badge--filled {
+      background: rgba(61,58,46,0.08);
+      color: #685F53; /* 5.55:1 ✓ AA */
+    }
+
+    /* ── Pagination ── */
+    .contracts-pagination {
+      max-width: 760px;
+      margin: 32px auto 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+    }
+    .contracts-pagination button {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-dark);
+      background: none;
+      border: 1px solid rgba(61,58,46,0.3);
+      border-radius: 20px;
+      padding: 6px 18px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .contracts-pagination button:hover:not(:disabled) {
+      background: rgba(61,58,46,0.07);
+    }
+    .contracts-pagination button:disabled {
+      opacity: 0.25;
+      cursor: default;
+    }
+    .contracts-page-label {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--color-mid);
+      min-width: 50px;
+      text-align: center;
+    }
   </style>
 </head>
 <body>
@@ -275,30 +322,18 @@
       <p class="contracts-intro">If something looks like a fit, apply and we'll be in touch.</p>
     </div>
 
-    <ul class="contracts-list">
+    <ul class="contracts-list" id="contracts-list">
 
+      <!-- Active openings -->
       <li class="contract-row">
         <span class="contract-dot"></span>
         <div class="contract-body">
           <p class="contract-family">Full-time Nanny</p>
-          <p class="contract-role">30–35 hrs/week · 1 newborn · Mar 1 – May 31</p>
+          <p class="contract-role">TBD hrs/week · details coming soon</p>
         </div>
         <div class="contract-meta">
-          <span class="contract-location">San Jose</span>
-          <span class="contract-start">Mar 1 – May 31</span>
-          <span class="contract-badge contract-badge--amber">Short-term</span>
-        </div>
-      </li>
-
-      <li class="contract-row">
-        <span class="contract-dot"></span>
-        <div class="contract-body">
-          <p class="contract-family">Full-time Nanny</p>
-          <p class="contract-role">35–40 hrs/week · 1 infant</p>
-        </div>
-        <div class="contract-meta">
-          <span class="contract-location">Ft. Caroline Shores</span>
-          <span class="contract-start">Start: December 2026</span>
+          <span class="contract-location">Shoaf</span>
+          <span class="contract-start">Start: TBD</span>
           <span class="contract-badge">Full-time</span>
         </div>
       </li>
@@ -307,7 +342,7 @@
         <span class="contract-dot"></span>
         <div class="contract-body">
           <p class="contract-family">Part-time Nanny</p>
-          <p class="contract-role">12–15 hrs/week · 4-year-old twins (boy & girl)</p>
+          <p class="contract-role">12–15 hrs/week · 4-year-old twins (boy &amp; girl)</p>
         </div>
         <div class="contract-meta">
           <span class="contract-location">Wells Creek</span>
@@ -320,7 +355,7 @@
         <span class="contract-dot"></span>
         <div class="contract-body">
           <p class="contract-family">Backup Sitter</p>
-          <p class="contract-role">5–15 hrs/week · early mornings & evenings · 2 children (ages 3 & 5)</p>
+          <p class="contract-role">5–15 hrs/week · early mornings &amp; evenings · 2 children (ages 3 &amp; 5)</p>
         </div>
         <div class="contract-meta">
           <span class="contract-location">San Pablo</span>
@@ -333,7 +368,7 @@
         <span class="contract-dot"></span>
         <div class="contract-body">
           <p class="contract-family">Nanny / House Manager</p>
-          <p class="contract-role">20–25 hrs/week · 2 girls (ages 3 & 18 mo) · newborn girl arriving March</p>
+          <p class="contract-role">20–25 hrs/week · 2 girls (ages 3 &amp; 18 mo) · newborn girl arriving March</p>
         </div>
         <div class="contract-meta">
           <span class="contract-location">Sawgrass</span>
@@ -342,9 +377,126 @@
         </div>
       </li>
 
+      <!-- Placed -->
+      <li class="contract-row contract-row--filled">
+        <span class="contract-dot"></span>
+        <div class="contract-body">
+          <p class="contract-family">Full-time Nanny</p>
+          <p class="contract-role">45 hrs/week · M–F · 1 toddler</p>
+        </div>
+        <div class="contract-meta">
+          <span class="contract-location" style="color:#685F53;">San Pablo</span>
+          <span class="contract-badge contract-badge--filled">Placed</span>
+        </div>
+      </li>
+
+      <li class="contract-row contract-row--filled">
+        <span class="contract-dot"></span>
+        <div class="contract-body">
+          <p class="contract-family">Nanny</p>
+          <p class="contract-role">30 hrs/week · M–Th · 1 toddler</p>
+        </div>
+        <div class="contract-meta">
+          <span class="contract-location" style="color:#685F53;">Neptune Beach</span>
+          <span class="contract-badge contract-badge--filled">Placed</span>
+        </div>
+      </li>
+
+      <li class="contract-row contract-row--filled">
+        <span class="contract-dot"></span>
+        <div class="contract-body">
+          <p class="contract-family">Part-time Nanny</p>
+          <p class="contract-role">20 hrs/week · M–F mornings · 2 children</p>
+        </div>
+        <div class="contract-meta">
+          <span class="contract-location" style="color:#685F53;">Ibis Point</span>
+          <span class="contract-badge contract-badge--filled">Placed</span>
+        </div>
+      </li>
+
+      <li class="contract-row contract-row--filled">
+        <span class="contract-dot"></span>
+        <div class="contract-body">
+          <p class="contract-family">Nanny</p>
+          <p class="contract-role">24 hrs/week · M/W/F · 1 toddler</p>
+        </div>
+        <div class="contract-meta">
+          <span class="contract-location" style="color:#685F53;">Mayport / Atlantic Beach</span>
+          <span class="contract-badge contract-badge--filled">Placed</span>
+        </div>
+      </li>
+
+      <li class="contract-row contract-row--filled">
+        <span class="contract-dot"></span>
+        <div class="contract-body">
+          <p class="contract-family">Part-time Nanny</p>
+          <p class="contract-role">16–17 hrs/week · 2 days/week · 1 child</p>
+        </div>
+        <div class="contract-meta">
+          <span class="contract-location" style="color:#685F53;">St. Nicholas</span>
+          <span class="contract-badge contract-badge--filled">Placed</span>
+        </div>
+      </li>
+
+      <li class="contract-row contract-row--filled">
+        <span class="contract-dot"></span>
+        <div class="contract-body">
+          <p class="contract-family">Full-time Nanny</p>
+          <p class="contract-role">32 hrs/week · 4 days/week · 1 infant</p>
+        </div>
+        <div class="contract-meta">
+          <span class="contract-location" style="color:#685F53;">San Jose</span>
+          <span class="contract-badge contract-badge--filled">Placed</span>
+        </div>
+      </li>
+
+      <li class="contract-row contract-row--filled">
+        <span class="contract-dot"></span>
+        <div class="contract-body">
+          <p class="contract-family">Full-time Nanny</p>
+          <p class="contract-role">35 hrs/week · M–F · 1 infant</p>
+        </div>
+        <div class="contract-meta">
+          <span class="contract-location" style="color:#685F53;">Ft. Caroline Shores</span>
+          <span class="contract-badge contract-badge--filled">Placed</span>
+        </div>
+      </li>
+
     </ul>
 
+    <div class="contracts-pagination" id="contracts-pagination" aria-label="Pagination">
+      <button id="prev-page" aria-label="Previous page">← Prev</button>
+      <span class="contracts-page-label" id="page-indicator" aria-live="polite"></span>
+      <button id="next-page" aria-label="Next page">Next →</button>
+    </div>
+
   </section>
+
+  <script>
+    (function () {
+      var list = document.getElementById('contracts-list');
+      var pagination = document.getElementById('contracts-pagination');
+      if (!list) return;
+      var rows = Array.from(list.querySelectorAll('.contract-row'));
+      var perPage = 10;
+      var page = 0;
+      var total = Math.ceil(rows.length / perPage);
+
+      function render() {
+        rows.forEach(function (r, i) {
+          r.style.display = (i >= page * perPage && i < (page + 1) * perPage) ? '' : 'none';
+        });
+        document.getElementById('page-indicator').textContent = (page + 1) + ' / ' + total;
+        document.getElementById('prev-page').disabled = page === 0;
+        document.getElementById('next-page').disabled = page >= total - 1;
+        if (total <= 1) pagination.style.display = 'none';
+      }
+
+      document.getElementById('prev-page').addEventListener('click', function () { page--; render(); list.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+      document.getElementById('next-page').addEventListener('click', function () { page++; render(); list.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+      render();
+    })();
+  </script>
 
 
   <!-- ═══════════════════════════════════
